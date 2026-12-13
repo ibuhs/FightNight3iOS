@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -29,7 +30,7 @@ std::vector<std::string> g_shader_store_seeding;
 class FightNight3App final : public rex::app::TitleApp {
  public:
   FightNight3App() : TitleApp("fightnight3", kPPCImageConfig) {
-    fightnight3::PreferSynchronousShaderCompilation();
+    fightnight3::ConfigureShaders(background_shaders::Enabled(fightnight3::kBackgroundByDefault));
   }
 
  protected:

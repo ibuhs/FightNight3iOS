@@ -10,7 +10,9 @@ void StartInputScript();  // input_script.cpp
 class FightNight3App : public rex::app::TitleApp {
  public:
   FightNight3App() : TitleApp("fightnight3", kPPCImageConfig) {
-    fightnight3::PreferSynchronousShaderCompilation();
+    // FIGHTNIGHT3_BACKGROUND_SHADERS=1 or 0 stands for the switch in the iOS app's settings.
+    const char* background = std::getenv("FIGHTNIGHT3_BACKGROUND_SHADERS");
+    fightnight3::ConfigureShaders(background ? *background == '1' : fightnight3::kBackgroundByDefault);
   }
 
  protected:
